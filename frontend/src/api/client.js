@@ -2,7 +2,12 @@
 // Endpoints mirror backend/app/api/routers/*.py.
 import axios from 'axios'
 
-export const http = axios.create({ baseURL: '/api', timeout: 30000 })
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
+
+export const http = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 30000
+})
 
 export function errorMessage(err) {
   const detail = err?.response?.data?.detail
