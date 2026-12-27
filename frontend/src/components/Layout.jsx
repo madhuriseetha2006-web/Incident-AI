@@ -4,11 +4,11 @@ import { api } from '../api/client'
 import { useApi } from '../lib/useApi'
 
 const NAV = [
-  { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/incidents', label: 'Incidents', icon: ListChecks, end: true },
-  { to: '/incidents/new', label: 'Report incident', icon: CirclePlus },
-  { to: '/memory', label: 'Historical memory', icon: Brain },
-  { to: '/agents', label: 'Agent activity', icon: Bot },
+  { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/dashboard/incidents', label: 'Incidents', icon: ListChecks, end: true },
+  { to: '/dashboard/incidents/new', label: 'Report incident', icon: CirclePlus },
+  { to: '/dashboard/memory', label: 'Historical memory', icon: Brain },
+  { to: '/dashboard/agents', label: 'Agent activity', icon: Bot },
 ]
 
 function SystemStatus() {

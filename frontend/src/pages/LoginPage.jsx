@@ -24,7 +24,7 @@ export default function LoginPage() {
       }
 
       sessionStorage.setItem('resolveiq_token', data.access_token)
-      navigate('/', { replace: true })
+      navigate('/dashboard', { replace: true })
     } catch (err) {
       setError(
         err.response?.data?.detail ||
