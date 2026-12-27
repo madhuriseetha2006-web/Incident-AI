@@ -274,3 +274,27 @@ class SystemEvent(TimestampMixin, Base):
     component: Mapped[str] = mapped_column(String(64))
     level: Mapped[str] = mapped_column(String(16))  # INFO | DEGRADED | ERROR
     message: Mapped[str] = mapped_column(Text)
+
+# --------------------------------------------------------------------------- users
+class User(TimestampMixin, Base):
+    __tablename__ = "users"
+
+    id: Mapped[str] = mapped_column(
+        String(36), primary_key=True, default=new_id
+    )
+    username: Mapped[str] = mapped_column(
+        String(100), unique=True, index=True, nullable=False
+    )
+    email: Mapped[str] = mapped_column(
+        String(255), unique=True, index=True, nullable=False
+    )
+    hashed_password: Mapped[str] = mapped_column(
+        String(255), nullable=False
+    )
+    role: Mapped[str] = mapped_column(
+        String(20), default="judge", nullable=False
+    )
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, default=True, nullable=False
+    )
+

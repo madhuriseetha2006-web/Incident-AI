@@ -50,6 +50,9 @@ class Settings:
     cost_per_minute_inr: float = field(default_factory=lambda: float(os.getenv("COST_PER_MINUTE_INR", "5000")))
     max_upload_bytes: int = field(default_factory=lambda: int(os.getenv("MAX_UPLOAD_BYTES", "2000000")))
     seed_on_startup: bool = field(default_factory=lambda: _bool("SEED_ON_STARTUP", True))
+    jwt_secret_key: str = field(default_factory=lambda: os.getenv("JWT_SECRET_KEY", ""))
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 60
     max_correction_retries: int = 2
 
     def resolve_path(self, p: str) -> Path:

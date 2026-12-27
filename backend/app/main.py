@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routers.incidents import router as incidents_router
+from app.api.routers.auth import router as auth_router
 from app.api.routers.workflow import (
     agents_router, dashboard_router, memory_router, pm_router, rec_router, remediation_router,
 )
@@ -39,13 +40,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="ResolveIQ API",
-    description="Evidence-grounded multi-agent incident response. All remediation is SIMULATED. "
-                "MVP: no authentication is implemented - do not expose publicly.",
+    description="Evidence-grounded multi-agent incident response with JWT authentication. "
+            "All remediation is SIMULATED.",
     version="0.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["*"], allow_headers=["*"])
 
-for r in (incidents_router, rec_router, remediation_router, pm_router, memory_router, agents_router, dashboard_router):
+for r in (auth_router, incidents_router, rec_router, remediation_router, pm_router, memory_router, agents_router, dashboard_router):
     app.include_router(r)
 
 

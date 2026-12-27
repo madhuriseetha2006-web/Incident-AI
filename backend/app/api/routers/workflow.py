@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.auth import get_current_user
 from app.llm.providers import provider_status
 from app.memory.service import get_memory_service
 from app.models import AgentExecution, HistoricalResolution, IncidentAnalysis, MemoryFeedback, MemoryReflection
@@ -17,12 +18,40 @@ from app.services import postmortem as pm_svc
 from app.services import reporting
 from app.remediation import simulator
 
-memory_router = APIRouter(prefix="/api/memory", tags=["memory"])
-rec_router = APIRouter(prefix="/api/incidents", tags=["recommendations"])
-remediation_router = APIRouter(prefix="/api", tags=["remediation"])
-pm_router = APIRouter(prefix="/api/incidents", tags=["postmortem"])
-agents_router = APIRouter(prefix="/api/agents", tags=["agents"])
-dashboard_router = APIRouter(prefix="/api/dashboard", tags=["dashboard"])
+memory_router = APIRouter(
+    prefix="/api/memory",
+    tags=["memory"],
+    dependencies=[Depends(get_current_user)],
+)
+
+rec_router = APIRouter(
+    prefix="/api/incidents",
+    tags=["recommendations"],
+    dependencies=[Depends(get_current_user)],
+)
+
+remediation_router = APIRouter(
+    prefix="/api",
+    tags=["remediation"],
+    dependencies=[Depends(get_current_user)],
+)
+
+pm_router = APIRouter(
+    prefix="/api/incidents",
+    tags=["postmortem"],
+    dependencies=[Depends(get_current_user)],
+)
+
+agents_router = APIRouter(
+    prefix="/api/agents",
+    tags=["agents"],
+    dependencies=[Depends(get_current_user)],
+)
+
+dashboard_router = APIRouter(
+    prefix="/api/dashboard",
+    tags=["dashboard"],
+)
 
 
 def _hist_dict(h: HistoricalResolution) -> dict:

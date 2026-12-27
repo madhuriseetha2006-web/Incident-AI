@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.database import get_db
 from app.models import Incident
+from app.auth import get_current_user
 from app.orchestrator import IncidentOrchestrator
 from app.parsing.log_parser import ParseError, parse_upload
 from app.schemas import IncidentCreate
@@ -16,7 +17,11 @@ from app.seed.data import DEMO_INCIDENTS
 from app.services import incidents as svc
 from app.services import reporting
 
-router = APIRouter(prefix="/api/incidents", tags=["incidents"])
+router = APIRouter(
+    prefix="/api/incidents",
+    tags=["incidents"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.post("", status_code=201)

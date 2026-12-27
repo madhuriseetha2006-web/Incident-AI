@@ -9,6 +9,17 @@ export const http = axios.create({
   timeout: 30000
 })
 
+// Automatically attach JWT token to protected API requests
+http.interceptors.request.use((config) => {
+  const token = sessionStorage.getItem('resolveiq_token')
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+
+  return config
+})
+
 export function errorMessage(err) {
   const detail = err?.response?.data?.detail
   if (Array.isArray(detail)) return detail.map((d) => `${d.loc?.slice(1).join('.')}: ${d.msg}`).join('; ')
@@ -22,6 +33,18 @@ const get = (url, params) => http.get(url, { params }).then((r) => r.data)
 const post = (url, body, config) => http.post(url, body, config).then((r) => r.data)
 
 export const api = {
+    // Authentication
+  login: (username, password) => {
+    const form = new URLSearchParams()
+    form.append('username', username)
+    form.append('password', password)
+
+    return http.post('/auth/login', form, {
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+    }).then((r) => r.data)
+  },
   // system & dashboard
   health: () => get('/health'),
   overview: () => get('/dashboard/overview'),

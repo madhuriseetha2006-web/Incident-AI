@@ -14,3 +14,8 @@ anthropic>=1.0       # only needed when LLM_PROVIDER=anthropic
 # chromadb>=0.5
 # sentence-transformers>=2.7
 hindsight-client>=1.3,<2  # Hindsight agent memory (VECTOR_BACKEND=hindsight)
+
+pwdlib[argon2]>=0.4.2
+PyJWT>=2.10.1
+
+email-validator>=2.0
