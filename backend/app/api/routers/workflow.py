@@ -51,6 +51,7 @@ agents_router = APIRouter(
 dashboard_router = APIRouter(
     prefix="/api/dashboard",
     tags=["dashboard"],
+    dependencies=[Depends(get_current_user)],
 )
 
 
