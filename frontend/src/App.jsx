@@ -8,6 +8,7 @@ import IncidentWorkspace from './pages/incident/IncidentWorkspace'
 import MemoryPage from './pages/MemoryPage'
 import OverviewPage from './pages/OverviewPage'
 import LoginPage from './pages/LoginPage'
+import PublicDemoPage from './pages/PublicDemoPage'
 
 function PublicHome() {
   return (
@@ -49,7 +50,8 @@ function ProtectedRoute() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<PublicHome />} />
+      <Route path="/" element={<PublicDemoPage />} />
+      <Route path="/demo" element={<PublicDemoPage />} />
       <Route path="/login" element={<LoginPage />} />
 
       <Route element={<ProtectedRoute />}>
